@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package ambulatorio;
+
+// Solicitação e resposta para procurar médico
+message ProcuraMedicoRequest {
+  float id_paciente = 1; // tipo_ident
+}
+
+message ProcuraMedicoResponse {
+  string endereco = 1;   // tipo_ender (IP/nome da máquina do consultório)
+  int32 porta = 2;       // tipo_porto (porta do consultório)
+  float id_medico = 3;   // tipo_ident (identificador do médico pareado)
+}
+
+// Solicitação e resposta para registrar médico
+message RegistraMedicoRequest {
+  float id_medico = 1;   // tipo_ident
+  int32 porta = 2;       // tipo_porto
+}
+
+message RegistraMedicoResponse {
+  int32 status = 1;      // 0 se sucesso, -1 caso contrário
+}
+
+// Solicitação e resposta para chamar um paciente
+message ChamaPacienteRequest {
+  float id_medico = 1;   // tipo_ident
+}
+
+message ChamaPacienteResponse {
+  float id_paciente = 1; // tipo_ident
+}
+
+// Solicitação e resposta para o término do expediente
+message TerminoRequest {}
+
+message TerminoResponse {
+  int32 liberados = 1;   // número de médicos ou pacientes liberados (negativo se pacientes)
+}
+
+// Serviço principal do Ambulatório
+service Ambulatorio {
+  rpc ProcuraMedico (ProcuraMedicoRequest) returns (ProcuraMedicoResponse);
+  rpc RegistraMedico (RegistraMedicoRequest) returns (RegistraMedicoResponse);
+  rpc ChamaPaciente (ChamaPacienteRequest) returns (ChamaPacienteResponse);
+  rpc Termino (TerminoRequest) returns (TerminoResponse);
+}

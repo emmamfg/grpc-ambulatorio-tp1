@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package consultorio;
+
+// Solicitação e resposta para a consulta médica
+message ConsultaRequest {
+  float id_paciente = 1;   // tipo_ident
+  string problema = 2;     // descrição do problema do paciente
+}
+
+message ConsultaResponse {
+  float id_medico = 1;     // tipo_ident do médico que atendeu
+}
+
+// Serviço do Consultorio (executado pelo processo do médico)
+service Consultorio {
+  rpc Consulta (ConsultaRequest) returns (ConsultaResponse);
+}
